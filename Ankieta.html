@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankieta Nastroju Klienta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        h2 {
+            color: #3498db;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .question {
+            margin-bottom: 25px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 0;
+        }
+        .option input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #imageContainer {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+        #pierogiImage {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .thank-you {
+            text-align: center;
+            font-size: 18px;
+            color: #27ae60;
+            margin-top: 20px;
+            display: none;
+        }
+        .caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .allergy-input {
+            display: none;
+            margin-top: 10px;
+            margin-left: 25px;
+        }
+        .allergy-input input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .allergy-input input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        .mood-label {
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .mood-1 { color: #e74c3c; }
+        .mood-2 { color: #e67e22; }
+        .mood-3 { color: #f1c40f; }
+        .mood-4 { color: #2ecc71; }
+        .mood-5 { color: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ankieta Nastroju Klienta</h1>
+        <p>Ankieta służy do określenia nastroju klienta w celu dobrania posiłku odpowiedniego do jego humoru i potrzeb.</p>
+        
+        <form id="moodForm">
+            <!-- Pytanie 1 -->
+            <div class="question">
+                <h2>1. Jak się dziś czujesz?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="Świetnie i mam dużo energii" required> Świetnie i mam dużo energii</label>
+                    <label class="option"><input type="radio" name="q1" value="Dobrze, neutralnie"> Dobrze, neutralnie</label>
+                    <label class="option"><input type="radio" name="q1" value="Zmęczony/-a"> Zmęczony/-a</label>
+                    <label class="option"><input type="radio" name="q1" value="Podenerwowany/-a lub zestresowany/-a"> Podenerwowany/-a lub zestresowany/-a</label>
+                    <label class="option"><input type="radio" name="q1" value="Smutny/-a lub przygnębiony/-a"> Smutny/-a lub przygnębiony/-a</label>
+                    <label class="option"><input type="radio" name="q1" value="Głodny i nic więcej mnie nie obchodzi"> Głodny i nic więcej mnie nie obchodzi 😄</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 2 -->
+            <div class="question">
+                <h2>2. Jakiego typu jedzenia teraz potrzebujesz?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="Coś sycącego i ciepłego" required> Coś sycącego i ciepłego</label>
+                    <label class="option"><input type="radio" name="q2" value="Coś lekkiego"> Coś lekkiego</label>
+                    <label class="option"><input type="radio" name="q2" value="Coś poprawiającego humor (comfort food)"> Coś poprawiającego humor (comfort food)</label>
+                    <label class="option"><input type="radio" name="q2" value="Coś zdrowego i świeżego"> Coś zdrowego i świeżego</label>
+                    <label class="option"><input type="radio" name="q2" value="Coś słodkiego"> Coś słodkiego</label>
+                    <label class="option"><input type="radio" name="q2" value="Coś szybkiego, bo mam mało czasu"> Coś szybkiego, bo mam mało czasu</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 3 -->
+            <div class="question">
+                <h2>3. Jak dużego posiłku potrzebujesz?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="Mała porcja" required> Mała porcja</label>
+                    <label class="option"><input type="radio" name="q3" value="Średnia porcja"> Średnia porcja</label>
+                    <label class="option"><input type="radio" name="q3" value="Duży, konkretny posiłek"> Duży, konkretny posiłek</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 4 -->
+            <div class="question">
+                <h2>4. Jak oceniasz poziom stresu?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="0 - brak stresu" required> 0 - brak stresu</label>
+                    <label class="option"><input type="radio" name="q4" value="1-2 - lekki stres"> 1-2 - lekki stres</label>
+                    <label class="option"><input type="radio" name="q4" value="3-4 - umiarkowany"> 3-4 - umiarkowany</label>
+                    <label class="option"><input type="radio" name="q4" value="5 - duży stres"> 5 - duży stres</label>
+                    <label class="option"><input type="radio" name="q4" value="6 - jestem na skraju, potrzebuję jedzenia natychmiast"> 6 - jestem na skraju, potrzebuję jedzenia natychmiast 😄</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 5 -->
+            <div class="question">
+                <h2>5. Czego najbardziej szukasz w posiłku?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="Poprawa humoru" required> Poprawa humoru</label>
+                    <label class="option"><input type="radio" name="q5" value="Energia"> Energia</label>
+                    <label class="option"><input type="radio" name="q5" value="Relaks"> Relaks</label>
+                    <label class="option"><input type="radio" name="q5" value="Rozgrzanie / komfort"> Rozgrzanie / komfort</label>
+                    <label class="option"><input type="radio" name="q5" value="Odpoczynek dla żołądka"> Odpoczynek dla żołądka</label>
+                    <label class="option"><input type="radio" name="q5" value="Ciekawy smak, coś nowego"> Ciekawy smak, coś nowego</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 6 -->
+            <div class="question">
+                <h2>6. Jakie smaki Ci dziś najbardziej pasują?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="Słodkie" required> Słodkie</label>
+                    <label class="option"><input type="radio" name="q6" value="Słone"> Słone</label>
+                    <label class="option"><input type="radio" name="q6" value="Pikantne"> Pikantne</label>
+                    <label class="option"><input type="radio" name="q6" value="Kwaśne"> Kwaśne</label>
+                    <label class="option"><input type="radio" name="q6" value="Delikatne"> Delikatne</label>
+                    <label class="option"><input type="radio" name="q6" value="Zaskakujące / nietypowe"> Zaskakujące / nietypowe</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 7 -->
+            <div class="question">
+                <h2>7. Jak bardzo jesteś głodny?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="Wcale" required> Wcale</label>
+                    <label class="option"><input type="radio" name="q7" value="Trochę"> Trochę</label>
+                    <label class="option"><input type="radio" name="q7" value="Normalnie"> Normalnie</label>
+                    <label class="option"><input type="radio" name="q7" value="Bardzo"> Bardzo</label>
+                    <label class="option"><input type="radio" name="q7" value="Potwornie"> Potwornie 😄</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 8 -->
+            <div class="question">
+                <h2>8. Czy jesz, żeby...</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="Poprawić sobie dzień" required> Poprawić sobie dzień</label>
+                    <label class="option"><input type="radio" name="q8" value="Zaspokoić głód"> Zaspokoić głód</label>
+                    <label class="option"><input type="radio" name="q8" value="Zrelaksować się"> Zrelaksować się</label>
+                    <label class="option"><input type="radio" name="q8" value="Nagrać fajną fotkę na Insta"> Nagrać fajną fotkę na Insta</label>
+                    <label class="option"><input type="radio" name="q8" value="Spotkać się ze znajomymi"> Spotkać się ze znajomymi</label>
+                    <label class="option"><input type="radio" name="q8" value="Zjeść coś wyjątkowego"> Zjeść coś wyjątkowego</label>
+                </div>
+            </div>
+            
+            <!-- Pytanie 9 -->
+            <div class="question">
+                <h2>9. Na ile oceniasz swój obecny nastrój? (1-5)</h2>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q9" value="1" required> 1
+                        Słabo</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="2"> 2
+                     Mogło być gorzej</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="3"> 3
+                        Tak średnio</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="4"> 4
+                        Całkiem dobrze</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="5"> 5
+                         Jest super!</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pytanie 10 - Wegetarianka/Weganka -->
+            <div class="question">
+                <h2>10. Czy jesteś wegetarianką/weganką?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="Tak" required> Tak</label>
+                    <label class="option"><input type="radio" name="q10" value="Nie"> Nie</label>
+                </div>
+            </div>
+
+            <!-- Pytanie 11 - Alergie -->
+            <div class="question">
+                <h2>11. Czy masz na coś alergie pokarmowe?</h2>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q11" value="Nie" required> Nie
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q11" value="Tak" id="allergyYes"> Tak
+                    </label>
+                    <div class="allergy-input" id="allergyInput">
+                        <input type="text" name="allergyDetails" placeholder="Proszę wpisać na co masz alergię...">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pytanie 12 -->
+            <div class="question">
+                <h2>12. Czy chcesz, abyśmy dobrali posiłek do Twojego nastroju?</h2>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q12" value="Tak" required> Tak</label>
+                    <label class="option"><input type="radio" name="q12" value="Tak - coś na poprawę humoru"> Tak - coś na poprawę humoru</label>
+                    <label class="option"><input type="radio" name="q12" value="Tak - coś na stres"> Tak - coś na stres</label>
+                    <label class="option"><input type="radio" name="q12" value="Nie, sam wybiorę"> Nie, sam wybiorę</label>
+                </div>
+            </div>
+            
+            <button type="submit">Wyślij odpowiedzi</button>
+        </form>
+        
+        <div class="thank-you" id="thankYou">
+            Dziękujemy za wypełnienie ankiety! Oto nasza propozycja dla Ciebie:
+        </div>
+        
+        <div id="imageContainer">
+            <img id="pierogiImage" src="https://akademiasmaku.pl/storage/7202/responsive-images/tradycyjne-pierogi-ruskie-4370___single_950_450.webp" alt="Pyszne pierogi">
+            <p class="caption">Pierogi - polski comfort food na każdą okazję!</p>
+        </div>
+
+        <!-- Sekcja kodu QR -->
+        <div style="text-align: center; margin: 40px 0; padding: 25px; background: #f8f9fa; border-radius: 10px;">
+            <h3>Udostępnij ankietę</h3>
+            <p>Zeskanuj kod QR aby otworzyć ankietę na innym urządzeniu:</p>
+            <div id="qrcode" style="margin: 20px auto;"></div>
+            <p style="font-size: 12px; color: #666; margin-top: 10px;">
+                Odśwież stronę jeśli kod się nie pojawi
+            </p>
+        </div>
+    </div>
+
+    <!-- Biblioteka do generowania QR -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+    <script>
+        // Obsługa pokazywania/ukrywania pola alergii
+        document.getElementById('allergyYes').addEventListener('change', function() {
+            document.getElementById('allergyInput').style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Ukryj pole alergii jeśli wybrano "Nie"
+        document.querySelector('input[name="q11"][value="Nie"]').addEventListener('change', function() {
+            document.getElementById('allergyInput').style.display = 'none';
+        });
+
+        document.getElementById('moodForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ukryj formularz
+            document.getElementById('moodForm').style.display = 'none';
+            
+            // Pokaż podziękowanie
+            document.getElementById('thankYou').style.display = 'block';
+            
+            // Pokaż zdjęcie pierogów
+            document.getElementById('imageContainer').style.display = 'block';
+            
+            // Przewiń do zdjęcia
+            document.getElementById('imageContainer').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Generuj kod QR po załadowaniu strony
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUrl = window.location.href;
+            const qrcodeElement = document.getElementById('qrcode');
+            
+            QRCode.toCanvas(qrcodeElement, currentUrl, {
+                width: 200,
+                margin: 2,
+                color: {
+                    dark: '#2c3e50',
+                    light: '#FFFFFF'
+                }
+            }, function (error) {
+                if (error) {
+                    console.error(error);
+                    qrcodeElement.innerHTML = '<p>Błąd generowania QR. URL: ' + currentUrl + '</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
